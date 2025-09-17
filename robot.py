@@ -1,4 +1,5 @@
 import magicbot
+import rev
 import wpilib
 import wpilib.event
 from phoenix6.configs import Slot0Configs
@@ -16,6 +17,7 @@ class MyRobot(magicbot.MagicRobot):
     chassis: ChassisComponent
 
     def createObjects(self) -> None:
+        self.intake_motor = rev.SparkMax(3, rev.SparkMax.MotorType.kBrushless)
         self.event_loop = wpilib.event.EventLoop()
         self.data_log = wpilib.DataLogManager.getLog()
 
